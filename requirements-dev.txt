@@ -1,0 +1,10 @@
+# Everything needed to re-run the notebooks (EDA, training, explanation evaluation) and build the report.
+-r requirements.txt
+seaborn==0.13.2
+jupyter==1.1.1
+notebook==7.6.5
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1
+python-docx==1.2.0
+pytest==9.2.0

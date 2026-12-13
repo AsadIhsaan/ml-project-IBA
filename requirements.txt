@@ -1,5 +1,5 @@
-# Runtime dependencies for the Streamlit app and the explanation scripts.
-# Python 3.13. The versions match the saved artifacts.
+# Runtime dependencies for the Streamlit app (used by Streamlit Community Cloud).
+# Python 3.13. Versions are pinned to exactly those used to train the model and pickle the explainers.
 streamlit==1.67.0
 numpy==2.5.5
 pandas==3.1.1
@@ -10,5 +10,7 @@ lightgbm==4.7.0
 shap==0.54.1
 lime==0.2.0.1
 matplotlib==3.11.2
+plotly==7.2.0
+narwhals==2.29.0
 joblib==1.6.0
 cloudpickle==3.1.3
