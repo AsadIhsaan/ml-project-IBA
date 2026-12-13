@@ -1,0 +1,37 @@
+{
+  "threshold": 0.1238736931296787,
+  "n_test": 8236,
+  "shap_sample": 2000,
+  "age_bins": [
+    "under 30",
+    "30-59",
+    "60 and over"
+  ],
+  "gaps_max_minus_min_groups_n_ge_100": {
+    "age group": {
+      "actual_yes_rate": 0.3125281320330082,
+      "predicted_positive_rate": 0.720445289893902,
+      "true_positive_rate": 0.42167207792207795,
+      "false_positive_rate": 0.6746532520488511,
+      "roc_auc": 0.10515956685657313
+    },
+    "marital status": {
+      "actual_yes_rate": 0.04456109106003876,
+      "predicted_positive_rate": 0.11627999925773563,
+      "true_positive_rate": 0.18222610722610721,
+      "false_positive_rate": 0.0898906194470613,
+      "roc_auc": 0.0440227760799089
+    }
+  },
+  "shap_share": {
+    "age": {
+      "rank": 9,
+      "share": 0.047113101808713156
+    },
+    "marital": {
+      "rank": 17,
+      "share": 0.01268948878683973
+    }
+  },
+  "note": "Groups with fewer than 100 test clients (marital = unknown) are listed but left out of the gaps."
+}
