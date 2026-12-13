@@ -12,6 +12,12 @@ Design decisions
   The app turns the final log-odds back into a probability for the user.
 * Both methods are expressed on the 19 ORIGINAL input features.
     - LIME perturbs the original features directly (categoricals as integer codes).
+    - LIME perturbs the 7 "economic period" features (month, contact and the five economic
+      indicators) TOGETHER, by drawing a combination that really occurs in the training data
+      (PeriodLimeExplainer). Perturbing them one at a time creates impossible rows (e.g. the
+      Euribor of 2008 with the employment level of 2010), where the model was never trained
+      (course notes Ch19 §2.15 "unrealistic samples", §2.16 "plausibility"; course notebook C.1
+      updates education together with education-num for the same reason).
     - SHAP is computed on the one-hot/derived model columns and then summed back to the
       original feature each column came from (exact, because SHAP values are additive).
 * Nothing here trains the predictive model; explainers are built once offline and loaded.
@@ -35,6 +41,13 @@ from . import config as C
 from .features import aggregation_matrix
 
 CAT_IDX = [C.FEATURES.index(c) for c in C.CATEGORICAL_FEATURES]
+# Features that describe WHEN the call was made. In the data they are tied to the calendar period
+# (the five indicators are monthly/quarterly figures, and given the period the contact channel is
+# ~94% determined), so LIME perturbs them as one block. They are also compared with SHAP as one block.
+PERIOD_FEATURES = ["month", "contact", "emp_var_rate", "cons_price_idx", "cons_conf_idx",
+                   "euribor3m", "nr_employed"]
+PERIOD_IDX = [C.FEATURES.index(c) for c in PERIOD_FEATURES]
+PERIOD_NAME = "economic_period"
 LIME_NUM_SAMPLES = 5000
 SHAP_BACKGROUND_SIZE = 200
 OUTPUT_SCALE = "log-odds"
@@ -80,10 +93,48 @@ def decode_from_lime(arr: np.ndarray, categories: dict[str, list[str]]) -> pd.Da
 
 
 # --------------------------------------------------------------------------- building
+class PeriodLimeExplainer(LimeTabularExplainer):
+    """The `lime` package's tabular explainer, except that the PERIOD_FEATURES columns are
+    perturbed together.
+
+    The package draws every column independently. For each perturbed sample we then replace the
+    period columns by one combination drawn (with its training frequency) from the combinations
+    that occur in the training data, and recompute LIME's binary "same quartile bin / same
+    category as the client" features for those columns. Everything else (quartile bins, kernel
+    weights, ridge fit, R²) is the package's standard method.
+    """
+
+    def __init__(self, training_data, *args, period_idx=(), **kwargs):
+        super().__init__(training_data, *args, **kwargs)
+        self.period_idx = list(period_idx)
+        if self.period_idx:
+            combos, counts = np.unique(np.asarray(training_data)[:, self.period_idx], axis=0,
+                                       return_counts=True)
+            self.period_values = combos
+            self.period_freqs = counts / counts.sum()
+
+    def _LimeTabularExplainer__data_inverse(self, data_row, num_samples, *args, **kwargs):
+        data, inverse = super()._LimeTabularExplainer__data_inverse(data_row, num_samples, *args, **kwargs)
+        if not self.period_idx:
+            return data, inverse
+        cols = self.period_idx
+        draw = self.random_state.choice(len(self.period_values), size=num_samples - 1, p=self.period_freqs)
+        inverse[1:, cols] = self.period_values[draw]       # row 0 stays the client itself
+        if self.discretizer is not None:
+            same = self.discretizer.discretize(inverse[1:].copy())[:, cols] == \
+                   self.discretizer.discretize(np.asarray(data_row, dtype=float))[cols]
+            data[1:, cols] = same.astype(int)
+        else:
+            data[1:, cols] = inverse[1:, cols]
+        return data, inverse
+
+
 def build_lime_explainer(train_encoded: np.ndarray, categories: dict[str, list[str]],
-                         seed: int = C.RANDOM_STATE) -> LimeTabularExplainer:
-    return LimeTabularExplainer(
+                         seed: int = C.RANDOM_STATE, joint_period: bool = True) -> LimeTabularExplainer:
+    """joint_period=False gives the package's plain explainer (the original setup, used in notebook 03)."""
+    return PeriodLimeExplainer(
         training_data=train_encoded,
+        period_idx=PERIOD_IDX if joint_period else (),
         mode="regression",          # the explained output is the log-odds of P(yes)
         feature_names=C.FEATURES,
         categorical_features=CAT_IDX,
@@ -255,6 +306,19 @@ def agreement(lime_w: dict[str, float], shap_w: dict[str, float], k: int = 3) ->
     }
 
 
+def period_grouped(w: dict[str, float]) -> dict[str, float]:
+    """Sum the weights of the PERIOD_FEATURES into one factor (13 factors instead of 19).
+
+    The period features are strongly correlated and LIME perturbs them as one block, so how the
+    credit is split *inside* the block is not well determined (Ch19 §2.15, correlated features).
+    Comparing LIME with SHAP is therefore done on the block as a whole. Sums are exact for SHAP
+    (additivity) and give the block's total effect for LIME.
+    """
+    out = {f: v for f, v in w.items() if f not in PERIOD_FEATURES}
+    out[PERIOD_NAME] = float(sum(w[f] for f in PERIOD_FEATURES))
+    return out
+
+
 def explain_all(bundle: XAIBundle, x: pd.DataFrame, seed: int = C.RANDOM_STATE) -> dict:
     lime_res = explain_lime(bundle, x, seed=seed)
     shap_res = explain_shap(bundle, x)
@@ -265,7 +329,9 @@ def explain_all(bundle: XAIBundle, x: pd.DataFrame, seed: int = C.RANDOM_STATE) 
         "pred_label": int(prob >= bundle.threshold),
         "lime": lime_res,
         "shap": shap_res,
-        "agreement": agreement(lime_res["weights"], shap_res["values"]),
+        "agreement": agreement(lime_res["weights"], shap_res["values"]),           # 19 features
+        "agreement_period": agreement(period_grouped(lime_res["weights"]),         # period as one factor
+                                      period_grouped(shap_res["values"])),
     }
 
 
@@ -361,11 +427,12 @@ def plain_language(result: dict, x: pd.DataFrame) -> str:
         lines.append(f"- Factors that **raised** the chance for this client: {describe(up)}.")
     if down:
         lines.append(f"- Factors that **lowered** the chance: {describe(down)}.")
-    agr = result["agreement"]
+    agr = result.get("agreement_period", result["agreement"])
     fid = result["lime"]["fidelity_r2"]
     band = fidelity_band(fid)
     lines.append(
-        f"- The two explanation methods share {len(agr['shared'])} of their top-3 factors"
+        f"- Counting the economic period (month, contact type and the five economic indicators) as one factor, "
+        f"the two explanation methods share {len(agr['shared'])} of their top-3 factors"
         + (f" and agree on the direction for {len(agr['same_direction'])} of them." if agr["shared"] else ".")
         + f" LIME's simplified model fits the model around this client with R² = {fid:.2f} ({band})."
     )
@@ -395,6 +462,10 @@ LIMITATIONS = """
   that adds depends on the client's other values, so the contributions cannot simply be read as percentages.
 - LIME fits a simple model to random variations of this client. Its weights change slightly with the
   random seed, and when its fidelity (R²) is below 0.7 it is not a faithful summary of the model.
+- To keep LIME's variations realistic, the month, the contact type and the five economic indicators are
+  changed together, always to a combination that really occurred in the data. Because these seven features
+  move together, LIME cannot reliably tell them apart: how it splits credit *between* them can change from
+  run to run, so read them as one "economic period" effect. The LIME/SHAP agreement is measured that way.
 - LIME only sees which quartile range a number falls in (e.g. "Euribor ≤ 1.34"), not its exact value, so it
   describes broad trends across those ranges rather than this exact client. Its simplified prediction can
   therefore differ noticeably from the model's actual output (both are shown under the diagnostics).

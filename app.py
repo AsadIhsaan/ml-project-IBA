@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -69,8 +70,22 @@ WHAT_IF_FEATURES = ["euribor3m", "nr_employed", "emp_var_rate", "cons_conf_idx",
 
 
 # ------------------------------------------------------------------ cached resources
+def _code_version() -> str:
+    """Fingerprint of the explanation code and saved artifacts. It is part of every cache key below, so after a
+    new version is deployed (Streamlit Cloud updates a running app in place) no cached bundle or result from the
+    old version is reused."""
+    h = hashlib.md5()
+    for path in [Path(E.__file__), *sorted(C.ARTIFACTS.glob("*.pkl")), *sorted(C.ARTIFACTS.glob("*.joblib")),
+                 C.ARTIFACTS / "metadata.json"]:
+        h.update(path.read_bytes())
+    return h.hexdigest()[:12]
+
+
+CODE_VERSION = _code_version()
+
+
 @st.cache_resource(show_spinner="Loading saved model and explainers…")
-def get_bundle():
+def get_bundle(code_version: str):
     return E.load_bundle()
 
 
@@ -89,19 +104,19 @@ def to_frame(raw: dict) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False, max_entries=64)
-def cached_explain(raw_items: tuple, seed: int) -> dict:
-    return E.explain_all(get_bundle(), to_frame(dict(raw_items)), seed=seed)
+def cached_explain(raw_items: tuple, seed: int, code_version: str) -> dict:
+    return E.explain_all(get_bundle(code_version), to_frame(dict(raw_items)), seed=seed)
 
 
 @st.cache_data(show_spinner=False, max_entries=128)
-def what_if_curve(raw_items: tuple, feature: str, grid: tuple) -> np.ndarray:
+def what_if_curve(raw_items: tuple, feature: str, grid: tuple, code_version: str) -> np.ndarray:
     x = to_frame(dict(raw_items))
     xs = pd.concat([x] * len(grid), ignore_index=True)
     xs[feature] = np.asarray(grid, dtype=float)
-    return get_bundle().predict_proba_df(xs)
+    return get_bundle(code_version).predict_proba_df(xs)
 
 
-bundle = get_bundle()
+bundle = get_bundle(CODE_VERSION)
 meta = bundle.metadata
 examples = get_examples()
 cats = bundle.categories
@@ -245,9 +260,11 @@ for msg in warns:
 raw_items = tuple((f, raw[f]) for f in C.FEATURES)
 x = to_frame(raw)
 with st.spinner("Computing prediction, LIME and SHAP explanations…"):
-    res = cached_explain(raw_items, int(lime_seed))
+    res = cached_explain(raw_items, int(lime_seed), CODE_VERSION)
 
-lime_r, shap_r, agr = res["lime"], res["shap"], res["agreement"]
+lime_r, shap_r = res["lime"], res["shap"]
+agr = res["agreement_period"]          # LIME vs SHAP with the 7 period features counted as one factor
+agr19 = res["agreement"]               # same comparison on all 19 features
 p = res["prob_yes"]
 thr = res["threshold"]
 base_rate = meta["train_positive_rate"]
@@ -322,7 +339,7 @@ with f_col:
   <p style="margin:.8rem 0 .3rem 0;font-weight:800">How much to trust the explanation</p>
   <span class="pill" style="color:#22c55e">SHAP: exact (error {shap_r['abs_error']:.0e})</span>
   <span class="pill" style="color:{trust_colour}">LIME fit R² = {fid:.2f} ({band})</span>
-  <span class="pill" style="color:{agr_colour}">Top-3 agreement {len(agr['shared'])}/3</span>
+  <span class="pill" style="color:{agr_colour}" title="Economic period (month, contact, 5 indicators) counted as one factor">Top-3 agreement {len(agr['shared'])}/3</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -349,7 +366,9 @@ with tab_why:
     with l_col:
         st.subheader("LIME")
         st.plotly_chart(UC.lime_bar(lime_r), config=UC.CONFIG, key="lime_chart")
-        st.caption("Each bar is the weight of a condition in LIME's local linear surrogate (change in log-odds).")
+        st.caption("Each bar is the weight of a condition in LIME's local linear surrogate (change in log-odds). "
+                   "Month, contact channel and the five economic indicators are varied together (as real "
+                   "combinations from the data), so read their bars as one economic-period effect.")
     with s_col:
         st.subheader("SHAP")
         st.plotly_chart(UC.shap_waterfall(shap_r, x), config=UC.CONFIG, key="shap_chart")
@@ -390,12 +409,18 @@ with tab_why:
 
 with tab_agr:
     st.header("Agreement between LIME and SHAP")
+    st.caption(f"The month, the contact channel and the five economic indicators all describe *when* the call was "
+               f"made and move together in the data, so LIME varies them together and the comparison counts them as "
+               f"one factor, **{E.PERIOD_NAME}** (the sum of their weights).")
     a, b, c = st.columns(3)
-    a.metric("Top-3 feature agreement", f"{agr['topk_agreement']:.2f}", help="|top-3 LIME ∩ top-3 SHAP| / 3")
-    b.metric("Shared top-3 features", f"{len(agr['shared'])} of 3")
+    a.metric("Top-3 agreement", f"{agr['topk_agreement']:.2f}",
+             help="|top-3 LIME ∩ top-3 SHAP| / 3, with the economic period as one factor")
+    b.metric("Shared top-3 factors", f"{len(agr['shared'])} of 3")
     c.metric("Directional agreement (shared)",
              "n/a" if agr["directional_agreement"] is None else f"{agr['directional_agreement']:.2f}",
-             help="Among shared top-3 features, the share where LIME and SHAP have the same sign.")
+             help="Among shared top-3 factors, the share where LIME and SHAP have the same sign.")
+
+    lw_p, sw_p = E.period_grouped(lime_r["weights"]), E.period_grouped(shap_r["values"])
 
     def sign(v):
         return "↑ raises" if v > 0 else ("↓ lowers" if v < 0 else "0")
@@ -404,15 +429,17 @@ with tab_agr:
     for rank in range(3):
         lf, sf = agr["lime_top"][rank], agr["shap_top"][rank]
         rows.append({"rank": rank + 1,
-                     "LIME feature": lf,
-                     "LIME weight": f"{lime_r['weights'][lf]:+.4f} ({sign(lime_r['weights'][lf])})",
-                     "SHAP feature": sf, "SHAP value": f"{shap_r['values'][sf]:+.4f} ({sign(shap_r['values'][sf])})"})
+                     "LIME factor": lf,
+                     "LIME weight": f"{lw_p[lf]:+.4f} ({sign(lw_p[lf])})",
+                     "SHAP factor": sf, "SHAP value": f"{sw_p[sf]:+.4f} ({sign(sw_p[sf])})"})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    st.plotly_chart(UC.comparison(lime_r, shap_r), config=UC.CONFIG, key="cmp_chart")
-    st.caption("The methods answer slightly different questions. LIME's weight measures the effect of the client's "
-               "value falling in its quartile bin or category within a local linear fit. SHAP measures the "
-               "contribution relative to the average background client. Disagreement often means correlated "
-               "features (e.g. euribor3m, nr_employed and emp_var_rate) or a low LIME fidelity.")
+    st.plotly_chart(UC.comparison({"weights": lw_p}, {"values": sw_p}), config=UC.CONFIG, key="cmp_chart")
+    st.caption(f"On all 19 separate features the top-3 agreement is {agr19['topk_agreement']:.2f}. It is lower "
+               "because LIME cannot reliably split the credit *between* the seven period features (they move "
+               "together), so their individual ranking can change from run to run. The methods also answer "
+               "slightly different questions: LIME's weight measures the effect of the client's value falling in "
+               "its quartile bin or category within a local linear fit, SHAP the contribution relative to the "
+               "average background client.")
 
 with tab_wi:
     st.header("What-if explorer")
@@ -432,8 +459,8 @@ with tab_wi:
         step = round((hi - lo) / 100, 3) or 0.001
         chosen = float(st.slider("What-if value", lo, hi, float(min(max(cur, lo), hi)), step, key=f"wi_{wf}",
                                  format="%.3f"))
-    probs = what_if_curve(raw_items, wf, grid)
-    p_chosen = float(what_if_curve(raw_items, wf, (chosen,))[0])
+    probs = what_if_curve(raw_items, wf, grid, CODE_VERSION)
+    p_chosen = float(what_if_curve(raw_items, wf, (chosen,), CODE_VERSION)[0])
     a, b, c = st.columns(3)
     a.metric("P(yes) as entered", f"{p:.1%}")
     b.metric("P(yes) at what-if value", f"{p_chosen:.1%}", delta=f"{(p_chosen - p) * 100:+.1f} pp")

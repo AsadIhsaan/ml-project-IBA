@@ -44,9 +44,10 @@ notebooks/
   00_data_cleaning.ipynb       load raw data, stateless cleaning, export data/processed/bank_clean.csv (+ manifest)
   01_eda.ipynb                 exploratory data analysis
   02_modeling.ipynb            baseline + 3 black-box models, tuning, test evaluation, artifact export
-  03_explanation_evaluation.ipynb   50-observation evaluation, case analysis, LIME seed stability
+  03_explanation_evaluation.ipynb   50-observation evaluation, case analysis, LIME seed stability (original LIME setup)
   04_explainability_toolkit.ipynb   course notebook 04 applied to our model: global surrogate, permutation importance,
                                     LIME by hand + zone radius, 20-run stability, SHAP scale/consistency, counterfactual, scorecard
+  05_lime_fidelity_improvement.ipynb  why LIME's R² was low, the period-together fix, before/after on the same 50 clients
 artifacts/                     saved model + explainers used by the app (see below)
 experiments/                   experiment records (all CV results, test metrics, explanation evaluation)
 scripts/fairness_audit.py      group-outcome audit by age group and marital status (loads artifacts, no retraining)
@@ -84,6 +85,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/02_modeling.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/03_explanation_evaluation.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_explainability_toolkit.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/05_lime_fidelity_improvement.ipynb
 python scripts/fairness_audit.py   # about 4 minutes (SHAP on 2,000 test clients)
 
 # 2) run the tests
@@ -101,7 +103,8 @@ All randomness is seeded: split and CV use `random_state=42`, the 50 evaluation 
 - **Model selection:** `GridSearchCV` for all four models: logistic regression (12 configurations), Random Forest (24), XGBoost (24) and LightGBM (24). Primary metric: PR-AUC; ROC-AUC is also recorded.
 - **Explanations:** LIME and SHAP both explain the **log-odds of subscribe = yes**, f(x) = log(P / (1 − P)), on the **19 original features**. SHAP uses `TreeExplainer(model_output="raw")`; LIME runs in regression mode on the same log-odds. SHAP values of one-hot and derived columns are summed back to their source feature. The app converts the final log-odds back to a probability for the user.
 - LIME reports its weighted R² (judged with the bands > 0.9 excellent, 0.7–0.9 good, 0.5–0.7 moderate, < 0.5 poor), the surrogate's prediction and the model's prediction.
+- **LIME perturbs the economic period together.** Month, contact channel and the five economic indicators are changed as one block, always to a combination that occurs in the training data (`PeriodLimeExplainer` in `src/explain.py`; course notes Ch19 §2.15 "unrealistic samples", course notebook C.1). With independent perturbation, none of LIME's samples used a real economic period. On the same 50 test clients × 5 seeds (notebook 05), mean LIME R² rose from 0.45 to **0.77**, explanations with R² ≥ 0.7 from 0% to **77%**, and the gap between surrogate and model at the client fell from 0.85 to 0.59 log-odds. Agreement with SHAP on the main factors is unchanged (0.63 → 0.61), sign agreement is lower (0.87 → 0.77), and LIME can no longer tell the seven period features apart, so they are read and compared as one factor.
 - SHAP reports the baseline E[f(X)], the reconstruction base + Σφ, and reconstruction − f(x)|, all in log-odds.
-- Agreement is |top-3 LIME ∩ top-3 SHAP| / 3, plus sign agreement on the shared features.
+- Agreement is |top-3 LIME ∩ top-3 SHAP| / 3, plus sign agreement on the shared features, with the seven period features counted as one factor (`economic_period`). The agreement on the 19 separate features is also shown.
 - LIME stability: the same client is explained with 5 seeds; the spread (SD, SD/|mean|), sign flips and rank changes of each weight are reported.
 - **Fairness audit** (`scripts/fairness_audit.py`): on the full test set, by age group (under 30, 30–59, 60+) and marital status, it compares actual subscription rate, mean predicted probability, flag rate at the deployed threshold, recall, false-positive rate and ROC-AUC, and the share of mean |SHAP| that goes to age and marital status. The probabilities are calibrated in every group, but the single threshold flags 86% of clients aged 60+ against 14% of those aged 30–59 (base rates 41% vs 10%). Age ranks 9th of 19 features in mean |SHAP|, marital status 17th.
