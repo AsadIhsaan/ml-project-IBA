@@ -1,0 +1,20 @@
+,mean |SHAP| LightGBM,mean |SHAP| XGBoost
+nr_employed,0.23233,0.28669
+euribor3m,0.19774,0.12947
+contact,0.14019,0.15896
+emp_var_rate,0.0866,0.21437
+cons_conf_idx,0.07919,0.06178
+campaign,0.06637,0.0671
+cons_price_idx,0.0612,0.07208
+month,0.05912,0.05218
+age,0.05904,0.06034
+day_of_week,0.04929,0.04872
+pdays,0.04066,0.04964
+default,0.03517,0.03347
+poutcome,0.0347,0.03685
+education,0.02755,0.02529
+job,0.01897,0.02289
+housing,0.01871,0.01615
+marital,0.01515,0.01563
+previous,0.01233,0.01473
+loan,0.00743,0.00529

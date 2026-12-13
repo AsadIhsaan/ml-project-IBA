@@ -1,0 +1,20 @@
+feature,importance (Brier increase),std over shuffles
+nr_employed,0.010467,0.000523
+euribor3m,0.004236,0.000344
+cons_conf_idx,0.002271,0.000202
+pdays,0.001894,0.000256
+month,0.001889,0.000242
+contact,0.001882,0.000644
+emp_var_rate,0.000851,0.000128
+cons_price_idx,0.000812,7.6e-05
+campaign,0.000778,0.000316
+poutcome,0.000714,0.000243
+day_of_week,0.000617,0.000155
+default,0.000363,0.00014
+age,0.000221,0.000127
+previous,6.6e-05,4.4e-05
+education,6.3e-05,0.000114
+marital,-1.1e-05,3.6e-05
+loan,-2.2e-05,3.5e-05
+job,-5.3e-05,5.1e-05
+housing,-5.6e-05,4e-05

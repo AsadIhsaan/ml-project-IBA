@@ -1,0 +1,132 @@
+{
+  "instance_test_index": 35237,
+  "global_surrogate_test": {
+    "agreement": 0.9471830985915493,
+    "R2 (probabilities)": 0.8656671438821174,
+    "MAE (prob. units)": 0.031652673111065295,
+    "band": "Good (0.7 to 0.9)"
+  },
+  "global_surrogate_train": {
+    "agreement": 0.9480874316939891,
+    "R2 (probabilities)": 0.8619870683137789,
+    "MAE (prob. units)": 0.031952172953213835,
+    "band": "Good (0.7 to 0.9)"
+  },
+  "surrogate_fit_rows_halfB": {
+    "fitted on the training rows": {
+      "agreement": 0.9475473530840214,
+      "R2 (probabilities)": 0.8708029762005366,
+      "MAE (prob. units)": 0.031014642538881046,
+      "band": "Good (0.7 to 0.9)"
+    },
+    "fitted on held-out rows (half A)": {
+      "agreement": 0.9475473530840214,
+      "R2 (probabilities)": 0.8629448227110914,
+      "MAE (prob. units)": 0.03129418197996204,
+      "band": "Good (0.7 to 0.9)"
+    }
+  },
+  "surrogate_accuracy": 0.8381495871782418,
+  "blackbox_accuracy": 0.8523555123846528,
+  "fidelity_table": {
+    "Surrogate correct": {
+      "Black box correct": 6744,
+      "Black box wrong": 159
+    },
+    "Surrogate wrong": {
+      "Black box correct": 276,
+      "Black box wrong": 1057
+    }
+  },
+  "lasso_alpha_choice": 0.001,
+  "lasso_n_features": 31,
+  "lasso_r2_at_choice": 0.8837523937880185,
+  "subgroup_r2": {
+    "age_band": {
+      "\u226429": 0.868,
+      "30\u201345": 0.86,
+      "46\u201360": 0.856,
+      "60+": 0.45
+    },
+    "marital": {
+      "divorced": 0.858,
+      "married": 0.854,
+      "single": 0.877
+    }
+  },
+  "subgroup_mae": {
+    "age_band": {
+      "\u226429": 0.0426,
+      "30\u201345": 0.0282,
+      "46\u201360": 0.0277,
+      "60+": 0.1108
+    },
+    "marital": {
+      "divorced": 0.0316,
+      "married": 0.0296,
+      "single": 0.0362
+    }
+  },
+  "baseline_brier": 0.07480677206600922,
+  "permutation_top5": [
+    "nr_employed",
+    "euribor3m",
+    "cons_conf_idx",
+    "pdays",
+    "month"
+  ],
+  "gain_top5": {
+    "nr_employed": 0.426,
+    "euribor3m": 0.179,
+    "cons_conf_idx": 0.056,
+    "pdays": 0.05,
+    "age": 0.043
+  },
+  "lime_zone_r2_r1": 0.5318086341352863,
+  "lime_zone_coef_r1": {
+    "age": -0.0469,
+    "campaign": -0.2228,
+    "euribor3m": -0.8435
+  },
+  "lime_pkg_r2_mean20": 0.6574828239355026,
+  "lime_pkg_r2_sd20": 0.011610635074865101,
+  "lime_cv_top3_pct": 2.7811381279125293,
+  "shap_add_err_max": 1.864968309228665e-07,
+  "rho_lime_shap_instance": 0.4424242424242424,
+  "rho_consistency_lgbm_xgb": 0.980701754385965,
+  "xgb_accuracy": 0.8498057309373482,
+  "n_counterfactuals": 25,
+  "n_candidates": 108,
+  "counterfactuals_top": [
+    {
+      "counterfactual": "month may->jul (least feasible)",
+      "n_changed": 1,
+      "P(yes) from the real model": 0.142,
+      "cost": 2.0
+    },
+    {
+      "counterfactual": "month may->mar (least feasible)",
+      "n_changed": 1,
+      "P(yes) from the real model": 0.146,
+      "cost": 2.0
+    },
+    {
+      "counterfactual": "month may->oct (least feasible)",
+      "n_changed": 1,
+      "P(yes) from the real model": 0.222,
+      "cost": 2.0
+    },
+    {
+      "counterfactual": "month may->jul (least feasible), calls 4->3",
+      "n_changed": 2,
+      "P(yes) from the real model": 0.143,
+      "cost": 2.361
+    },
+    {
+      "counterfactual": "month may->mar (least feasible), calls 4->3",
+      "n_changed": 2,
+      "P(yes) from the real model": 0.146,
+      "cost": 2.361
+    }
+  ]
+}

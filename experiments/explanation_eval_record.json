@@ -1,0 +1,268 @@
+{
+  "n_observations": 50,
+  "sample_seed": 2026,
+  "summary": {
+    "LIME fidelity R\u00b2": {
+      "n": 50.0,
+      "mean": 0.447159,
+      "median": 0.402238,
+      "std": 0.120728,
+      "min": 0.277194,
+      "25%": 0.380748,
+      "75%": 0.611991,
+      "max": 0.65601
+    },
+    "|model \u2212 LIME surrogate| at x (log-odds)": {
+      "n": 50.0,
+      "mean": 0.833969,
+      "median": 0.567594,
+      "std": 0.70522,
+      "min": 0.026422,
+      "25%": 0.363402,
+      "75%": 1.328438,
+      "max": 2.52027
+    },
+    "SHAP |reconstruction error| (log-odds)": {
+      "n": 50.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "25%": 0.0,
+      "75%": 0.0,
+      "max": 0.0
+    },
+    "Top-3 feature agreement": {
+      "n": 50.0,
+      "mean": 0.653333,
+      "median": 0.666667,
+      "std": 0.222947,
+      "min": 0.0,
+      "25%": 0.666667,
+      "75%": 0.666667,
+      "max": 1.0
+    },
+    "Directional agreement (shared features)": {
+      "n": 49.0,
+      "mean": 0.853741,
+      "median": 1.0,
+      "std": 0.285921,
+      "min": 0.0,
+      "25%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    }
+  },
+  "top3_agreement_grouped_mean": 0.7266666666666666,
+  "output_scale": "log-odds",
+  "fidelity_bands": {
+    "poor": 36,
+    "moderate": 14
+  },
+  "cases": {
+    "Case 1 - high fidelity, strong agreement": {
+      "case": 8,
+      "test_index": 36524,
+      "y_true": 0,
+      "p_yes": 0.3342377522285507,
+      "pred": 1,
+      "lime_r2": 0.6210882663287478,
+      "lime_model_pred": -0.689080048714449,
+      "lime_surrogate_pred": -0.24153564432414498,
+      "lime_abs_gap": 0.44754440439030396,
+      "shap_base": -2.5270785936113866,
+      "shap_reconstructed": -0.689080116281712,
+      "shap_abs_error": 6.756726300682914e-08,
+      "top3_agreement": 1.0,
+      "directional_agreement": 1.0,
+      "n_shared": 3,
+      "lime_top3": "nr_employed, contact, euribor3m",
+      "shap_top3": "nr_employed, euribor3m, contact",
+      "fidelity_band": "moderate",
+      "nr_employed_bin": "\u2264 5099.1 (low employment)",
+      "contact": "cellular",
+      "top3_agreement_grouped": 1.0
+    },
+    "Case 2 - low LIME fidelity": {
+      "case": 1,
+      "test_index": 4720,
+      "y_true": 0,
+      "p_yes": 0.03266299057290142,
+      "pred": 0,
+      "lime_r2": 0.2771944218294832,
+      "lime_model_pred": -3.388304294816085,
+      "lime_surrogate_pred": -3.026303568529678,
+      "lime_abs_gap": 0.3620007262864071,
+      "shap_base": -2.5270785936113866,
+      "shap_reconstructed": -3.3883044102803166,
+      "shap_abs_error": 1.1546423150932128e-07,
+      "top3_agreement": 0.6666666666666666,
+      "directional_agreement": 1.0,
+      "n_shared": 2,
+      "lime_top3": "contact, nr_employed, euribor3m",
+      "shap_top3": "nr_employed, contact, cons_price_idx",
+      "fidelity_band": "poor",
+      "nr_employed_bin": "(5099.1, 5191]",
+      "contact": "telephone",
+      "top3_agreement_grouped": 0.6666666666666666
+    },
+    "Case 3 - LIME/SHAP disagreement": {
+      "case": 49,
+      "test_index": 35237,
+      "y_true": 1,
+      "p_yes": 0.09889420825748262,
+      "pred": 0,
+      "lime_r2": 0.6560096435366043,
+      "lime_model_pred": -2.2095719913230076,
+      "lime_surrogate_pred": -0.8265888330638982,
+      "lime_abs_gap": 1.3829831582591094,
+      "shap_base": -2.5270785936113866,
+      "shap_reconstructed": -2.2095718865534497,
+      "shap_abs_error": 1.0476955791816067e-07,
+      "top3_agreement": 0.0,
+      "directional_agreement": NaN,
+      "n_shared": 0,
+      "lime_top3": "nr_employed, contact, campaign",
+      "shap_top3": "euribor3m, poutcome, emp_var_rate",
+      "fidelity_band": "moderate",
+      "nr_employed_bin": "\u2264 5099.1 (low employment)",
+      "contact": "cellular",
+      "top3_agreement_grouped": 0.6666666666666666
+    }
+  },
+  "seed_stability_case1": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "distinct_top3_sets": 2,
+    "r2": [
+      0.6241,
+      0.6365,
+      0.6325,
+      0.6262,
+      0.6238
+    ],
+    "top3": [
+      "nr_employed, contact, emp_var_rate",
+      "nr_employed, contact, euribor3m",
+      "nr_employed, contact, euribor3m",
+      "nr_employed, contact, euribor3m",
+      "nr_employed, contact, euribor3m"
+    ],
+    "per_feature": {
+      "nr_employed": {
+        "mean weight": 1.16306,
+        "std weight": 0.00811,
+        "CV (|std/mean|)": 0.00698,
+        "sign flips": false,
+        "mean rank": 1.0,
+        "rank range": 0.0,
+        "times in top-3": 5
+      },
+      "contact": {
+        "mean weight": 0.79905,
+        "std weight": 0.01357,
+        "CV (|std/mean|)": 0.01699,
+        "sign flips": false,
+        "mean rank": 2.0,
+        "rank range": 0.0,
+        "times in top-3": 5
+      },
+      "euribor3m": {
+        "mean weight": 0.27263,
+        "std weight": 0.02131,
+        "CV (|std/mean|)": 0.07815,
+        "sign flips": false,
+        "mean rank": 3.2,
+        "rank range": 1.0,
+        "times in top-3": 4
+      },
+      "emp_var_rate": {
+        "mean weight": 0.25841,
+        "std weight": 0.01498,
+        "CV (|std/mean|)": 0.05796,
+        "sign flips": false,
+        "mean rank": 3.8,
+        "rank range": 1.0,
+        "times in top-3": 1
+      },
+      "poutcome": {
+        "mean weight": -0.18009,
+        "std weight": 0.02497,
+        "CV (|std/mean|)": 0.13865,
+        "sign flips": false,
+        "mean rank": 5.2,
+        "rank range": 1.0,
+        "times in top-3": 0
+      }
+    }
+  },
+  "seed_stability_case2": {
+    "distinct_top3_sets": 1,
+    "r2": [
+      0.2816,
+      0.2733,
+      0.2964,
+      0.2921,
+      0.3002
+    ],
+    "top3": [
+      "contact, nr_employed, euribor3m",
+      "contact, nr_employed, euribor3m",
+      "contact, nr_employed, euribor3m",
+      "contact, nr_employed, euribor3m",
+      "contact, nr_employed, euribor3m"
+    ],
+    "per_feature": {
+      "contact": {
+        "mean weight": -0.79628,
+        "std weight": 0.02223,
+        "CV (|std/mean|)": 0.02791,
+        "sign flips": false,
+        "mean rank": 1.0,
+        "rank range": 0.0,
+        "times in top-3": 5
+      },
+      "nr_employed": {
+        "mean weight": -0.54915,
+        "std weight": 0.01918,
+        "CV (|std/mean|)": 0.03493,
+        "sign flips": false,
+        "mean rank": 2.0,
+        "rank range": 0.0,
+        "times in top-3": 5
+      },
+      "euribor3m": {
+        "mean weight": -0.25346,
+        "std weight": 0.04482,
+        "CV (|std/mean|)": 0.17682,
+        "sign flips": false,
+        "mean rank": 3.0,
+        "rank range": 0.0,
+        "times in top-3": 5
+      },
+      "month": {
+        "mean weight": -0.10865,
+        "std weight": 0.01485,
+        "CV (|std/mean|)": 0.13671,
+        "sign flips": false,
+        "mean rank": 5.2,
+        "rank range": 3.0,
+        "times in top-3": 0
+      },
+      "campaign": {
+        "mean weight": 0.1193,
+        "std weight": 0.02685,
+        "CV (|std/mean|)": 0.22504,
+        "sign flips": false,
+        "mean rank": 5.4,
+        "rank range": 5.0,
+        "times in top-3": 0
+      }
+    }
+  }
+}

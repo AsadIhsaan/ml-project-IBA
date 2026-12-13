@@ -1,0 +1,7 @@
+radius r,mean local R2,SD of R2,runs with flat outputs,lead feature,mean coef (lead),SD over runs (lead)
+0.1,0.47838,0.01443,0,euribor3m,-8.81796,0.19677
+0.25,0.12189,0.01686,0,euribor3m,-1.3325,0.06429
+0.5,0.10091,0.01635,0,euribor3m,-0.44422,0.04213
+1.0,0.53322,0.01698,0,euribor3m,-0.81762,0.01639
+2.0,0.80295,0.0117,0,euribor3m,-0.88258,0.01268
+3.0,0.86387,0.01025,0,euribor3m,-0.80564,0.00681
