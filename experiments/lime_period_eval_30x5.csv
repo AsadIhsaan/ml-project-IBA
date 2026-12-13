@@ -1,0 +1,301 @@
+version,case,test_index,seed,lime_r2,lime_abs_gap,top3_agreement_19,top3_agreement_period,directional_agreement_period,same_top_factor,lime_top3_period,shap_top3_period,band
+original (independent),0,19975,0,0.3858471641695491,0.8910127845255391,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, age, campaign","economic_period, age, campaign",poor
+original (independent),0,19975,1,0.39522852784923856,0.9395260354931334,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, campaign, age","economic_period, age, campaign",poor
+original (independent),0,19975,2,0.38227786479757,0.9367956194217895,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, campaign, age","economic_period, age, campaign",poor
+original (independent),0,19975,3,0.3960375633714083,0.8133544103134174,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, age, campaign","economic_period, age, campaign",poor
+original (independent),0,19975,4,0.3924274410729929,1.0138034023256761,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, age, campaign","economic_period, age, campaign",poor
+original (independent),1,30567,0,0.6181634825457922,1.2348907662090274,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",moderate
+original (independent),1,30567,1,0.63477512919586,1.371447820620368,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",moderate
+original (independent),1,30567,2,0.6384030027568629,1.2325685996521076,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",moderate
+original (independent),1,30567,3,0.6237764604324789,1.3002665757053808,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, day_of_week, default",moderate
+original (independent),1,30567,4,0.6302870211682092,1.3115623734141062,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",moderate
+original (independent),2,5295,0,0.2832441300192463,0.8150190495874368,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, marital, campaign",poor
+original (independent),2,5295,1,0.27655605707047715,0.8648896043660939,1.0,0.6666666666666666,1.0,True,"economic_period, default, campaign","economic_period, marital, campaign",poor
+original (independent),2,5295,2,0.2965954012860108,0.8743113056009424,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, marital, campaign",poor
+original (independent),2,5295,3,0.2865723112676736,0.9211233062470972,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, marital, campaign",poor
+original (independent),2,5295,4,0.30356901741254405,0.9642693708236032,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, marital, campaign",poor
+original (independent),3,38410,0,0.6526001366427374,1.5096071063749061,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, age","economic_period, day_of_week, job",moderate
+original (independent),3,38410,1,0.6653793396679146,1.4843173910751957,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, job","economic_period, day_of_week, job",moderate
+original (independent),3,38410,2,0.6562745528319366,1.3171870769901077,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, age, job","economic_period, day_of_week, job",moderate
+original (independent),3,38410,3,0.6690552537103893,1.7192093943375482,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",moderate
+original (independent),3,38410,4,0.6612721214841129,1.6777112239476564,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",moderate
+original (independent),4,11177,0,0.375838070561027,0.03460555931212461,1.0,1.0,1.0,True,"economic_period, campaign, default","economic_period, default, campaign",poor
+original (independent),4,11177,1,0.3951131281482161,0.1276404965497,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, campaign",poor
+original (independent),4,11177,2,0.3925275041578772,0.11066528415201482,0.6666666666666666,1.0,1.0,True,"economic_period, campaign, default","economic_period, default, campaign",poor
+original (independent),4,11177,3,0.3852363621497322,0.07356283580313683,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, default, campaign",poor
+original (independent),4,11177,4,0.3865627616549425,0.09548460191192154,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, campaign",poor
+original (independent),5,34957,0,0.6297388359671299,2.224469745984388,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, default",moderate
+original (independent),5,34957,1,0.6410871131346417,2.3178857188773545,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, default",moderate
+original (independent),5,34957,2,0.6392650677407254,2.238349213560415,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",moderate
+original (independent),5,34957,3,0.6343684637542473,2.3014440132922096,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",moderate
+original (independent),5,34957,4,0.6336075893251736,2.2243453904824886,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",moderate
+original (independent),6,929,0,0.28495803958776333,0.9060778018058926,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, default, age",poor
+original (independent),6,929,1,0.2740778589984634,0.8347873869222084,1.0,0.6666666666666666,1.0,True,"economic_period, default, campaign","economic_period, default, age",poor
+original (independent),6,929,2,0.2956288222909045,0.8103979397694676,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, default, age",poor
+original (independent),6,929,3,0.28461234894137943,0.9316082223542095,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, default, age",poor
+original (independent),6,929,4,0.3052043070137712,0.8336044535484097,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, age",poor
+original (independent),7,9612,0,0.3808380794722973,0.1714529098003661,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",poor
+original (independent),7,9612,1,0.3987948626270742,0.13701431547910659,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",poor
+original (independent),7,9612,2,0.4002741876894498,0.0830130384180836,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",poor
+original (independent),7,9612,3,0.39280780042998453,0.13686483372612113,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",poor
+original (independent),7,9612,4,0.3887946605771063,0.08144787784313756,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",poor
+original (independent),8,9582,0,0.3831307299557518,0.18777548686548462,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),8,9582,1,0.400234370843746,0.1124698303106495,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, age","economic_period, day_of_week, default",poor
+original (independent),8,9582,2,0.39965485897382125,0.1151072099577215,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, age","economic_period, day_of_week, default",poor
+original (independent),8,9582,3,0.3957656132478953,0.11372039729831629,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, age","economic_period, day_of_week, default",poor
+original (independent),8,9582,4,0.39481408261313444,0.1545567706548403,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, age","economic_period, day_of_week, default",poor
+original (independent),9,32033,0,0.6249544034397014,2.3080476152299307,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, age","economic_period, default, education",moderate
+original (independent),9,32033,1,0.6391010699794405,2.41246888540081,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, age","economic_period, default, education",moderate
+original (independent),9,32033,2,0.6364703616843195,2.3352910262541413,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",moderate
+original (independent),9,32033,3,0.6309526039888496,2.3665287169765037,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",moderate
+original (independent),9,32033,4,0.6301904789012471,2.246004529577079,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",moderate
+original (independent),10,27297,0,0.3679137438858716,1.1423864298659479,1.0,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, campaign, default",poor
+original (independent),10,27297,1,0.37877427634523875,1.0861757404990202,1.0,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",poor
+original (independent),10,27297,2,0.37558533132595673,1.1571090679082863,1.0,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",poor
+original (independent),10,27297,3,0.37820852407912087,1.2638154616116088,1.0,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",poor
+original (independent),10,27297,4,0.37593762149258325,1.2136318400145631,1.0,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",poor
+original (independent),11,16759,0,0.38469228240914677,0.5426313663948379,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",poor
+original (independent),11,16759,1,0.39751241215967126,0.5878393644765127,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",poor
+original (independent),11,16759,2,0.38360724047053985,0.625265406207228,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",poor
+original (independent),11,16759,3,0.3933686234237904,0.5391001368093016,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",poor
+original (independent),11,16759,4,0.3848534560619833,0.495671945684105,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",poor
+original (independent),12,32576,0,0.6281208089541668,2.0148744008122472,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",moderate
+original (independent),12,32576,1,0.6442052914643295,1.9828274381392008,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",moderate
+original (independent),12,32576,2,0.639649806772687,1.9546260326383345,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",moderate
+original (independent),12,32576,3,0.6316717518787991,2.0026596529143674,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",moderate
+original (independent),12,32576,4,0.6334338285682041,1.9591991260957684,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",moderate
+original (independent),13,1404,0,0.2829815081933359,0.6468460509180733,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),13,1404,1,0.27662663238880913,0.7330419033445699,1.0,0.3333333333333333,1.0,True,"economic_period, day_of_week, default","economic_period, age, marital",poor
+original (independent),13,1404,2,0.2974206322852345,0.693546749110566,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),13,1404,3,0.2865630433056786,0.6459215581810711,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, housing","economic_period, age, marital",poor
+original (independent),13,1404,4,0.30459180439994193,0.6916894796629256,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),14,26099,0,0.3658734980196786,1.1484879041841056,0.6666666666666666,0.3333333333333333,0.0,True,"economic_period, campaign, default","economic_period, day_of_week, age",poor
+original (independent),14,26099,1,0.3773523909828458,1.0568799862359484,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, day_of_week, age",poor
+original (independent),14,26099,2,0.37392862444172226,1.1190691268836952,0.6666666666666666,0.3333333333333333,0.0,True,"economic_period, campaign, default","economic_period, day_of_week, age",poor
+original (independent),14,26099,3,0.37389556444348515,1.2475812937610007,0.6666666666666666,0.3333333333333333,0.0,True,"economic_period, campaign, default","economic_period, day_of_week, age",poor
+original (independent),14,26099,4,0.37204285083567823,1.0225343236005027,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, day_of_week, age",poor
+original (independent),15,24207,0,0.3744237442560847,1.4669065639073273,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, age",poor
+original (independent),15,24207,1,0.3854679730861562,1.461971849720083,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, age",poor
+original (independent),15,24207,2,0.3845304160634876,1.4879079702985627,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, age",poor
+original (independent),15,24207,3,0.38573721508289127,1.5735139099540503,0.6666666666666666,1.0,0.3333333333333333,True,"economic_period, day_of_week, age","economic_period, day_of_week, age",poor
+original (independent),15,24207,4,0.3791165799266969,1.518693994020695,0.6666666666666666,1.0,0.3333333333333333,True,"economic_period, day_of_week, age","economic_period, day_of_week, age",poor
+original (independent),16,5345,0,0.2866355454144479,0.9325624197640225,1.0,1.0,0.6666666666666666,True,"economic_period, campaign, age","economic_period, campaign, age",poor
+original (independent),16,5345,1,0.2778965472636328,1.0600818169775224,1.0,0.6666666666666666,0.5,True,"economic_period, education, age","economic_period, campaign, age",poor
+original (independent),16,5345,2,0.29952249205196524,1.0269264153386133,1.0,1.0,0.6666666666666666,True,"economic_period, age, campaign","economic_period, campaign, age",poor
+original (independent),16,5345,3,0.2931899209693384,1.0595335361706217,1.0,0.6666666666666666,0.5,True,"economic_period, age, education","economic_period, campaign, age",poor
+original (independent),16,5345,4,0.31115441625278384,1.0119829206496833,1.0,1.0,0.6666666666666666,True,"economic_period, campaign, age","economic_period, campaign, age",poor
+original (independent),17,5107,0,0.285268513349588,0.6431825140026759,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),17,5107,1,0.2791745472669932,0.8258536206825364,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),17,5107,2,0.2987384518678149,0.8106410702972933,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",poor
+original (independent),17,5107,3,0.2910260908454311,0.7232739668216865,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, day_of_week","economic_period, age, marital",poor
+original (independent),17,5107,4,0.30536930218406433,0.5810137218620892,1.0,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, age, marital",poor
+original (independent),18,13683,0,0.3873791671138822,0.431174095494288,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",poor
+original (independent),18,13683,1,0.39706267968108877,0.4471574189543732,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",poor
+original (independent),18,13683,2,0.38540234324189315,0.5103223991550647,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",poor
+original (independent),18,13683,3,0.39344561955558777,0.32318641086620126,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",poor
+original (independent),18,13683,4,0.38758199953836436,0.41485068385372914,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",poor
+original (independent),19,40605,0,0.6060601651468971,0.4353973230502339,1.0,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),19,40605,1,0.6230572102529419,0.4145345533456623,1.0,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),19,40605,2,0.6214383454295647,0.28772358013400273,1.0,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),19,40605,3,0.6179860619014088,0.3258936900063136,1.0,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),19,40605,4,0.614103145814787,0.5245650893408311,1.0,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),20,3771,0,0.3143556609098017,1.0229326410493442,0.6666666666666666,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",poor
+original (independent),20,3771,1,0.309048108318177,1.0034534542456162,0.6666666666666666,0.6666666666666666,1.0,False,"economic_period, campaign, default","campaign, economic_period, age",poor
+original (independent),20,3771,2,0.3329705796419624,0.9664892493649377,0.6666666666666666,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",poor
+original (independent),20,3771,3,0.3404145977544605,0.9711020159563444,0.6666666666666666,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",poor
+original (independent),20,3771,4,0.3320180982811993,1.041880976628065,0.6666666666666666,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",poor
+original (independent),21,12351,0,0.37619087113924077,0.34029344255686045,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, housing","economic_period, education, age",poor
+original (independent),21,12351,1,0.39137956268830865,0.24155185684576352,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, education, age",poor
+original (independent),21,12351,2,0.3930386665338731,0.16173445458464553,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, education, age",poor
+original (independent),21,12351,3,0.3874277727150801,0.22495697745261456,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, education, age",poor
+original (independent),21,12351,4,0.37938936576027027,0.3222873486848048,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, day_of_week","economic_period, education, age",poor
+original (independent),22,34973,0,0.6277707642330043,2.0219994117099755,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",moderate
+original (independent),22,34973,1,0.639097244423791,2.121864067667976,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",moderate
+original (independent),22,34973,2,0.6363880453521892,2.002238573721548,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",moderate
+original (independent),22,34973,3,0.6318257884821262,2.061526393998618,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",moderate
+original (independent),22,34973,4,0.6303754544603799,2.081709829425527,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",moderate
+original (independent),23,18906,0,0.388979464633875,1.0542234033826827,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),23,18906,1,0.4013099042752021,1.0759336076673396,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),23,18906,2,0.38661717752517133,1.0642922024329668,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),23,18906,3,0.40020966596052165,0.9725642171498792,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),23,18906,4,0.3915516961938744,1.0341455574174283,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",poor
+original (independent),24,34545,0,0.6210361977338206,1.945205049819199,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",moderate
+original (independent),24,34545,1,0.6354935083430159,1.9805613400417825,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",moderate
+original (independent),24,34545,2,0.6352320202874728,1.9638494053568856,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",moderate
+original (independent),24,34545,3,0.6282833982433293,1.957981322754458,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",moderate
+original (independent),24,34545,4,0.6282848047236723,1.9425099515418598,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",moderate
+original (independent),25,37114,0,0.6215408092594201,0.46247159954460515,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, poutcome","economic_period, age, education",moderate
+original (independent),25,37114,1,0.6345158660098293,0.4926090280395845,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",moderate
+original (independent),25,37114,2,0.6318616204162114,0.5279925389535787,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",moderate
+original (independent),25,37114,3,0.6250291542844657,0.45682016336994136,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",moderate
+original (independent),25,37114,4,0.6239184381621097,0.4081174238044014,1.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",moderate
+original (independent),26,38463,0,0.6557213495952593,1.4445760610009064,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),26,38463,1,0.6696318769067473,1.4369844576812907,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),26,38463,2,0.6604055885593799,1.2509321328095522,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),26,38463,3,0.6702794310112238,1.6025645467704586,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),26,38463,4,0.665189352934678,1.51824593310371,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",moderate
+original (independent),27,21623,0,0.3857517911913583,0.7078871299425065,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, housing","economic_period, age, default",poor
+original (independent),27,21623,1,0.39632619090068333,0.8078519455453628,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, default",poor
+original (independent),27,21623,2,0.3844520891911034,0.8702427774170283,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, default",poor
+original (independent),27,21623,3,0.3938362115120495,0.8012001291265465,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, default",poor
+original (independent),27,21623,4,0.38593731260151987,0.7162499981406825,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, age, default",poor
+original (independent),28,2194,0,0.28596353103050454,0.6536010985947738,1.0,0.6666666666666666,1.0,True,"economic_period, day_of_week, default","economic_period, age, day_of_week",poor
+original (independent),28,2194,1,0.2836697905851415,0.6835837894162426,1.0,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, age, day_of_week",poor
+original (independent),28,2194,2,0.30158265807689455,0.7452731939165447,1.0,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, age, day_of_week",poor
+original (independent),28,2194,3,0.29525519041185133,0.7360613143718377,1.0,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, age, day_of_week",poor
+original (independent),28,2194,4,0.30698583146839176,0.7039884142102331,1.0,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, age, day_of_week",poor
+original (independent),29,30730,0,0.6252794151713337,2.257400645126379,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, age",moderate
+original (independent),29,30730,1,0.6396467589762549,2.2657098470505153,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, age",moderate
+original (independent),29,30730,2,0.6367385278581286,2.2748875312387984,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",moderate
+original (independent),29,30730,3,0.6317732993674627,2.38214380213729,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",moderate
+original (independent),29,30730,4,0.6297345655138948,2.2338973262145774,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",moderate
+improved (period together),0,19975,0,0.6829883102357845,0.8917957234775515,0.0,1.0,0.3333333333333333,True,"economic_period, age, campaign","economic_period, age, campaign",moderate
+improved (period together),0,19975,1,0.6905290359092056,0.95629876865965,0.0,1.0,0.3333333333333333,True,"economic_period, campaign, age","economic_period, age, campaign",moderate
+improved (period together),0,19975,2,0.6756961263268262,0.9501093747584695,0.0,1.0,0.3333333333333333,True,"economic_period, age, campaign","economic_period, age, campaign",moderate
+improved (period together),0,19975,3,0.6807795219263704,0.8419967919899283,0.0,1.0,0.3333333333333333,True,"economic_period, campaign, age","economic_period, age, campaign",moderate
+improved (period together),0,19975,4,0.665951055567906,0.9090811970741708,0.0,1.0,0.3333333333333333,True,"economic_period, campaign, age","economic_period, age, campaign",moderate
+improved (period together),1,30567,0,0.8916433311902192,0.11993275240599166,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",good
+improved (period together),1,30567,1,0.8866056955401682,0.16824226392622332,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",good
+improved (period together),1,30567,2,0.8934534937828985,0.18338220074720368,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, poutcome","economic_period, day_of_week, default",good
+improved (period together),1,30567,3,0.8812876453993967,0.17817990804361727,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",good
+improved (period together),1,30567,4,0.8878903537703304,0.09606633598183012,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, day_of_week, default",good
+improved (period together),2,5295,0,0.728406184641737,0.16015588636189015,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, marital, campaign",good
+improved (period together),2,5295,1,0.7295150019153899,0.13806438692558665,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, loan","economic_period, marital, campaign",good
+improved (period together),2,5295,2,0.7358104330066287,0.08949935289465127,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, marital, campaign",good
+improved (period together),2,5295,3,0.7188756607917011,0.18502690046305847,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, loan","economic_period, marital, campaign",good
+improved (period together),2,5295,4,0.7333293707946846,0.19585873286007338,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, marital, campaign",good
+improved (period together),3,38410,0,0.844996538539832,0.5559911859805001,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",good
+improved (period together),3,38410,1,0.8359899160181218,0.4966504152224026,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, poutcome","economic_period, day_of_week, job",good
+improved (period together),3,38410,2,0.8467961299539503,0.44538907435710196,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",good
+improved (period together),3,38410,3,0.8350178177748823,0.5025498953312454,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",good
+improved (period together),3,38410,4,0.8432789508789813,0.5326054218482562,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, job",good
+improved (period together),4,11177,0,0.7344782513227484,0.47230349916738046,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, default, campaign",good
+improved (period together),4,11177,1,0.7214715615017779,0.4290765469093354,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, default, campaign",good
+improved (period together),4,11177,2,0.7280324555334108,0.4355159022746542,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, default, campaign",good
+improved (period together),4,11177,3,0.7156020737382314,0.4299267975289638,0.3333333333333333,1.0,1.0,True,"economic_period, campaign, default","economic_period, default, campaign",good
+improved (period together),4,11177,4,0.7177416112957926,0.4395095979046588,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, campaign",good
+improved (period together),5,34957,0,0.8954789796359784,0.9218775117194864,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",good
+improved (period together),5,34957,1,0.8918248360094223,0.9311323685922195,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",good
+improved (period together),5,34957,2,0.8964098415558555,0.9157938749594754,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",good
+improved (period together),5,34957,3,0.8840700508074728,0.9449149008043263,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",good
+improved (period together),5,34957,4,0.8916825905235969,0.9296966835397888,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, age","economic_period, poutcome, default",good
+improved (period together),6,929,0,0.7296326357264489,0.17158382881202972,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, default, age",good
+improved (period together),6,929,1,0.730224444709889,0.2539804709099869,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, default, age",good
+improved (period together),6,929,2,0.7356822626585853,0.1684903642489477,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, default, age",good
+improved (period together),6,929,3,0.7187155295494221,0.2170598184691812,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, loan","economic_period, default, age",good
+improved (period together),6,929,4,0.7345795721656028,0.2194886417029811,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, default, age",good
+improved (period together),7,9612,0,0.734336717215916,0.12984169959796743,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, day_of_week","economic_period, day_of_week, education",good
+improved (period together),7,9612,1,0.721952178641889,0.13888840721265794,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",good
+improved (period together),7,9612,2,0.7290122381719126,0.21290354494582742,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, education","economic_period, day_of_week, education",good
+improved (period together),7,9612,3,0.7160302228257589,0.07092190445378765,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",good
+improved (period together),7,9612,4,0.7185103522897194,0.18633347678525825,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, education",good
+improved (period together),8,9582,0,0.7367482966075756,0.21383013929198347,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, default",good
+improved (period together),8,9582,1,0.7241965579474758,0.1327447056328217,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, default",good
+improved (period together),8,9582,2,0.7298534114893214,0.11923811404642937,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, default",good
+improved (period together),8,9582,3,0.7193970804448935,0.1793724666705825,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, day_of_week, default",good
+improved (period together),8,9582,4,0.7195601173093682,0.17534723062083302,0.3333333333333333,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, day_of_week, default",good
+improved (period together),9,32033,0,0.8946149258713638,1.0220808699738484,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",good
+improved (period together),9,32033,1,0.8909634671202739,1.0464631182762583,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",good
+improved (period together),9,32033,2,0.8954842582135714,1.067846950116937,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, poutcome","economic_period, default, education",good
+improved (period together),9,32033,3,0.8829666225332501,0.9543763868307189,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",good
+improved (period together),9,32033,4,0.8903024239759443,1.0311634786008907,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, age, campaign","economic_period, default, education",good
+improved (period together),10,27297,0,0.6779980091168838,0.6651449272167498,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",moderate
+improved (period together),10,27297,1,0.6873480140789432,0.5438458092456471,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",moderate
+improved (period together),10,27297,2,0.671672706422587,0.6071638830996084,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",moderate
+improved (period together),10,27297,3,0.6670958281250922,0.5713612564504165,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, campaign, default",moderate
+improved (period together),10,27297,4,0.6634079635470704,0.5581859318936444,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, campaign","economic_period, campaign, default",moderate
+improved (period together),11,16759,0,0.7791514663745172,0.4830612089518982,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, campaign, age",good
+improved (period together),11,16759,1,0.7847809414779684,0.4610074067677776,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, campaign, age",good
+improved (period together),11,16759,2,0.7933696331189648,0.4619734996258882,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, campaign, age",good
+improved (period together),11,16759,3,0.765956465534545,0.48495945915444727,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",good
+improved (period together),11,16759,4,0.7808374274774244,0.5009072797778185,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, campaign, age",good
+improved (period together),12,32576,0,0.8948531913680073,0.6716093667959131,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",good
+improved (period together),12,32576,1,0.8904279842339708,0.7029480074725707,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",good
+improved (period together),12,32576,2,0.8949773987074088,0.6539809620560175,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",good
+improved (period together),12,32576,3,0.8832363602483144,0.6599786180118348,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",good
+improved (period together),12,32576,4,0.8907387808772518,0.7689718664357419,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, education, day_of_week",good
+improved (period together),13,1404,0,0.7282890847165913,0.3463972030122995,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, age, marital",good
+improved (period together),13,1404,1,0.7297900817339813,0.3009605492692513,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, loan","economic_period, age, marital",good
+improved (period together),13,1404,2,0.7359325653946511,0.2713208230327857,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, age, marital",good
+improved (period together),13,1404,3,0.7177072162035625,0.4131384060412344,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, loan","economic_period, age, marital",good
+improved (period together),13,1404,4,0.7332713246496761,0.34592521952344146,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, marital",good
+improved (period together),14,26099,0,0.6748405805118034,0.5468834640178848,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, campaign, poutcome","economic_period, day_of_week, age",moderate
+improved (period together),14,26099,1,0.6849617846994216,0.5587694989044718,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, campaign, loan","economic_period, day_of_week, age",moderate
+improved (period together),14,26099,2,0.6684837547024913,0.48010112706485275,0.3333333333333333,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, day_of_week, age",moderate
+improved (period together),14,26099,3,0.6656560216127838,0.5696594163905684,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, campaign, loan","economic_period, day_of_week, age",moderate
+improved (period together),14,26099,4,0.662777078234029,0.5434165261121069,0.3333333333333333,0.6666666666666666,0.5,True,"economic_period, campaign, age","economic_period, day_of_week, age",moderate
+improved (period together),15,24207,0,0.6802835089152326,0.9843787118081888,0.3333333333333333,1.0,0.3333333333333333,True,"economic_period, age, day_of_week","economic_period, day_of_week, age",moderate
+improved (period together),15,24207,1,0.6870518444032545,0.9734972824359898,0.3333333333333333,0.6666666666666666,0.0,True,"economic_period, age, campaign","economic_period, day_of_week, age",moderate
+improved (period together),15,24207,2,0.6725189617110066,0.9607932864811506,0.3333333333333333,0.6666666666666666,0.0,True,"economic_period, age, campaign","economic_period, day_of_week, age",moderate
+improved (period together),15,24207,3,0.6669927216743619,0.9402737002674604,0.3333333333333333,0.6666666666666666,0.0,True,"economic_period, age, campaign","economic_period, day_of_week, age",moderate
+improved (period together),15,24207,4,0.6652022271523712,0.9553218068229139,0.3333333333333333,0.6666666666666666,0.0,True,"economic_period, age, campaign","economic_period, day_of_week, age",moderate
+improved (period together),16,5345,0,0.7319004368407491,0.12738565528630375,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, poutcome","economic_period, campaign, age",good
+improved (period together),16,5345,1,0.7320105782141306,0.07805319267580746,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, age, campaign","economic_period, campaign, age",good
+improved (period together),16,5345,2,0.7394331683823168,0.02102237760178083,0.6666666666666666,0.6666666666666666,0.5,True,"economic_period, age, education","economic_period, campaign, age",good
+improved (period together),16,5345,3,0.7199159437525606,0.03464868760227491,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, education","economic_period, campaign, age",good
+improved (period together),16,5345,4,0.7343068501718235,0.06873443562071024,0.6666666666666666,1.0,0.6666666666666666,True,"economic_period, campaign, age","economic_period, campaign, age",good
+improved (period together),17,5107,0,0.7303826418373399,0.44272518033661434,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, age, marital",good
+improved (period together),17,5107,1,0.7297755257650367,0.31566684248357246,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, age","economic_period, age, marital",good
+improved (period together),17,5107,2,0.7370093638586221,0.3746718135009881,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, age, marital",good
+improved (period together),17,5107,3,0.7176439021252783,0.37529962691887553,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, loan","economic_period, age, marital",good
+improved (period together),17,5107,4,0.7339675050482779,0.3547349208293089,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, default, campaign","economic_period, age, marital",good
+improved (period together),18,13683,0,0.7808643694543106,0.35780505054587675,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, age, campaign",good
+improved (period together),18,13683,1,0.7851647622474722,0.3502116879871364,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, age, campaign",good
+improved (period together),18,13683,2,0.7932157270117075,0.3889929138662076,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, age, campaign",good
+improved (period together),18,13683,3,0.7674594314895515,0.33431119337409987,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",good
+improved (period together),18,13683,4,0.7823123684728203,0.35104555074958954,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, age, campaign",good
+improved (period together),19,40605,0,0.7964641712374871,0.7220092491971482,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",good
+improved (period together),19,40605,1,0.7903575305698826,0.638328148095999,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, default","economic_period, day_of_week, campaign",good
+improved (period together),19,40605,2,0.7942093969248195,0.6637122433774203,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, age","economic_period, day_of_week, campaign",good
+improved (period together),19,40605,3,0.7848507064540559,0.6767592775418585,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",good
+improved (period together),19,40605,4,0.7880883887914121,0.6871392071221294,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",good
+improved (period together),20,3771,0,0.7479505470593397,0.173434789201953,0.3333333333333333,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",good
+improved (period together),20,3771,1,0.7461676024784414,0.22713756993656897,0.3333333333333333,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",good
+improved (period together),20,3771,2,0.7529922976183119,0.25179053914932403,0.3333333333333333,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",good
+improved (period together),20,3771,3,0.7396544605739717,0.17609420342494886,0.3333333333333333,1.0,0.6666666666666666,False,"economic_period, campaign, age","campaign, economic_period, age",good
+improved (period together),20,3771,4,0.7484748977262619,0.16930403383162318,0.3333333333333333,0.6666666666666666,1.0,False,"economic_period, campaign, default","campaign, economic_period, age",good
+improved (period together),21,12351,0,0.7846124946920103,0.2449191574890639,0.0,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, education, age",good
+improved (period together),21,12351,1,0.7878995964232485,0.24462072077160268,0.0,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, education, age",good
+improved (period together),21,12351,2,0.7965566850960544,0.27691242847350317,0.0,0.3333333333333333,1.0,True,"economic_period, poutcome, campaign","economic_period, education, age",good
+improved (period together),21,12351,3,0.7708169456414599,0.22161221587676927,0.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, education, age",good
+improved (period together),21,12351,4,0.784890097828709,0.21102082049938709,0.0,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, education, age",good
+improved (period together),22,34973,0,0.8934772630988228,0.7570964976966204,0.0,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",good
+improved (period together),22,34973,1,0.8908488402778293,0.6822453093212086,0.0,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",good
+improved (period together),22,34973,2,0.8945167040180967,0.6903774186446627,0.0,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",good
+improved (period together),22,34973,3,0.8834939635544781,0.7627531736072786,0.0,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",good
+improved (period together),22,34973,4,0.8911064829226452,0.7060449709030523,0.0,0.6666666666666666,1.0,True,"economic_period, poutcome, campaign","economic_period, poutcome, age",good
+improved (period together),23,18906,0,0.6819698611981475,1.0420203084713209,0.0,0.6666666666666666,0.5,True,"economic_period, day_of_week, poutcome","economic_period, day_of_week, default",moderate
+improved (period together),23,18906,1,0.6893360712598697,0.9912461186163641,0.0,0.3333333333333333,0.0,True,"economic_period, age, poutcome","economic_period, day_of_week, default",moderate
+improved (period together),23,18906,2,0.6744266533522955,1.0695216237091496,0.0,0.3333333333333333,0.0,True,"economic_period, campaign, poutcome","economic_period, day_of_week, default",moderate
+improved (period together),23,18906,3,0.6804174038642656,1.046974269291086,0.0,0.6666666666666666,0.5,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, default",moderate
+improved (period together),23,18906,4,0.664858966229886,1.0785510171047226,0.0,0.6666666666666666,0.5,True,"economic_period, default, campaign","economic_period, day_of_week, default",moderate
+improved (period together),24,34545,0,0.8918968154489175,0.6602064769645015,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",good
+improved (period together),24,34545,1,0.888626225744456,0.6366596249910068,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, day_of_week, campaign",good
+improved (period together),24,34545,2,0.8939254709253389,0.6482383610659388,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, poutcome","economic_period, day_of_week, campaign",good
+improved (period together),24,34545,3,0.8818043985401997,0.6419412020284936,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",good
+improved (period together),24,34545,4,0.8882323982352913,0.6462419844407965,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, campaign, default","economic_period, day_of_week, campaign",good
+improved (period together),25,37114,0,0.8517352148203386,0.3528164137092802,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",good
+improved (period together),25,37114,1,0.8440956185392544,0.25154546510253506,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, poutcome","economic_period, age, education",good
+improved (period together),25,37114,2,0.8523100756044175,0.3102997189283949,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, poutcome","economic_period, age, education",good
+improved (period together),25,37114,3,0.8416388464629125,0.2512570773100318,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",good
+improved (period together),25,37114,4,0.8457199646814407,0.27026995544151045,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, default","economic_period, age, education",good
+improved (period together),26,38463,0,0.8456692906057349,0.44592133181287985,0.3333333333333333,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",good
+improved (period together),26,38463,1,0.8357903555988712,0.4233797157307275,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, day_of_week, poutcome","economic_period, day_of_week, campaign",good
+improved (period together),26,38463,2,0.845961170547621,0.4064260758215201,0.3333333333333333,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",good
+improved (period together),26,38463,3,0.8352333883681317,0.49504911517016414,0.3333333333333333,1.0,1.0,True,"economic_period, day_of_week, campaign","economic_period, day_of_week, campaign",good
+improved (period together),26,38463,4,0.8434223129114305,0.4071646980681283,0.3333333333333333,1.0,1.0,True,"economic_period, campaign, day_of_week","economic_period, day_of_week, campaign",good
+improved (period together),27,21623,0,0.6819690657176556,0.7343483528643673,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, poutcome, campaign","economic_period, age, default",moderate
+improved (period together),27,21623,1,0.6870310003808767,0.7963220761079852,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, poutcome, campaign","economic_period, age, default",moderate
+improved (period together),27,21623,2,0.673504826583444,0.8371298708453785,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, campaign, poutcome","economic_period, age, default",moderate
+improved (period together),27,21623,3,0.6792052184473558,0.7248757759703577,0.3333333333333333,0.3333333333333333,0.0,True,"economic_period, campaign, housing","economic_period, age, default",moderate
+improved (period together),27,21623,4,0.6656270300124726,0.7694582203767797,0.3333333333333333,0.6666666666666666,0.5,True,"economic_period, campaign, default","economic_period, age, default",moderate
+improved (period together),28,2194,0,0.7295721411487348,0.2428825569901667,0.6666666666666666,0.3333333333333333,1.0,True,"economic_period, campaign, poutcome","economic_period, age, day_of_week",good
+improved (period together),28,2194,1,0.7317705845554312,0.31262789520226386,0.6666666666666666,1.0,1.0,True,"economic_period, day_of_week, age","economic_period, age, day_of_week",good
+improved (period together),28,2194,2,0.7364893958846321,0.18871416334166158,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, poutcome","economic_period, age, day_of_week",good
+improved (period together),28,2194,3,0.7195605903331168,0.3842097071775945,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, campaign, day_of_week","economic_period, age, day_of_week",good
+improved (period together),28,2194,4,0.7344653324150179,0.34526098280354667,0.6666666666666666,0.6666666666666666,1.0,True,"economic_period, day_of_week, campaign","economic_period, age, day_of_week",good
+improved (period together),29,30730,0,0.8939098623754462,1.0078199104676206,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",good
+improved (period together),29,30730,1,0.8913292186255433,0.9869216294814545,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",good
+improved (period together),29,30730,2,0.8948545892774805,1.0070337972931882,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",good
+improved (period together),29,30730,3,0.8826269698347626,1.0231806174825069,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",good
+improved (period together),29,30730,4,0.8901704970851616,0.9877979188764467,0.3333333333333333,0.6666666666666666,1.0,True,"economic_period, age, campaign","economic_period, default, age",good

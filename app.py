@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import hashlib
 import html
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -70,22 +69,8 @@ WHAT_IF_FEATURES = ["euribor3m", "nr_employed", "emp_var_rate", "cons_conf_idx",
 
 
 # ------------------------------------------------------------------ cached resources
-def _code_version() -> str:
-    """Fingerprint of the explanation code and saved artifacts. It is part of every cache key below, so after a
-    new version is deployed (Streamlit Cloud updates a running app in place) no cached bundle or result from the
-    old version is reused."""
-    h = hashlib.md5()
-    for path in [Path(E.__file__), *sorted(C.ARTIFACTS.glob("*.pkl")), *sorted(C.ARTIFACTS.glob("*.joblib")),
-                 C.ARTIFACTS / "metadata.json"]:
-        h.update(path.read_bytes())
-    return h.hexdigest()[:12]
-
-
-CODE_VERSION = _code_version()
-
-
 @st.cache_resource(show_spinner="Loading saved model and explainers…")
-def get_bundle(code_version: str):
+def get_bundle():
     return E.load_bundle()
 
 
@@ -104,19 +89,19 @@ def to_frame(raw: dict) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False, max_entries=64)
-def cached_explain(raw_items: tuple, seed: int, code_version: str) -> dict:
-    return E.explain_all(get_bundle(code_version), to_frame(dict(raw_items)), seed=seed)
+def cached_explain(raw_items: tuple, seed: int) -> dict:
+    return E.explain_all(get_bundle(), to_frame(dict(raw_items)), seed=seed)
 
 
 @st.cache_data(show_spinner=False, max_entries=128)
-def what_if_curve(raw_items: tuple, feature: str, grid: tuple, code_version: str) -> np.ndarray:
+def what_if_curve(raw_items: tuple, feature: str, grid: tuple) -> np.ndarray:
     x = to_frame(dict(raw_items))
     xs = pd.concat([x] * len(grid), ignore_index=True)
     xs[feature] = np.asarray(grid, dtype=float)
-    return get_bundle(code_version).predict_proba_df(xs)
+    return get_bundle().predict_proba_df(xs)
 
 
-bundle = get_bundle(CODE_VERSION)
+bundle = get_bundle()
 meta = bundle.metadata
 examples = get_examples()
 cats = bundle.categories
@@ -260,7 +245,7 @@ for msg in warns:
 raw_items = tuple((f, raw[f]) for f in C.FEATURES)
 x = to_frame(raw)
 with st.spinner("Computing prediction, LIME and SHAP explanations…"):
-    res = cached_explain(raw_items, int(lime_seed), CODE_VERSION)
+    res = cached_explain(raw_items, int(lime_seed))
 
 lime_r, shap_r = res["lime"], res["shap"]
 agr = res["agreement_period"]          # LIME vs SHAP with the 7 period features counted as one factor
@@ -459,8 +444,8 @@ with tab_wi:
         step = round((hi - lo) / 100, 3) or 0.001
         chosen = float(st.slider("What-if value", lo, hi, float(min(max(cur, lo), hi)), step, key=f"wi_{wf}",
                                  format="%.3f"))
-    probs = what_if_curve(raw_items, wf, grid, CODE_VERSION)
-    p_chosen = float(what_if_curve(raw_items, wf, (chosen,), CODE_VERSION)[0])
+    probs = what_if_curve(raw_items, wf, grid)
+    p_chosen = float(what_if_curve(raw_items, wf, (chosen,))[0])
     a, b, c = st.columns(3)
     a.metric("P(yes) as entered", f"{p:.1%}")
     b.metric("P(yes) at what-if value", f"{p_chosen:.1%}", delta=f"{(p_chosen - p) * 100:+.1f} pp")

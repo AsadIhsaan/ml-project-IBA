@@ -4,9 +4,9 @@ Global surrogate (depth 3),Fidelity: R2 on probabilities (test),0.866  (Good (0.
 Global surrogate (depth 3),Fidelity: agreement rate (test),0.947,"Secondary, easier to read"
 Global surrogate (depth 3),Fidelity: MAE in probability units (test),0.032,Error in original units
 Global surrogate (depth 3),Accuracy vs. truth (test),0.838,High fidelity does not imply high accuracy
-LIME by hand (r = 1),"Local fidelity R2 (zone samples, log-odds)",0.532,Neighbourhood of one instance
-LIME package,Local R2 (mean over 20 runs),0.657,"Kernel-weighted, binarized features"
-LIME package,Stability: mean CV of the 3 largest weights,3%,"Same model, repeated runs"
+LIME by hand (r = 1),"Local fidelity R2 (zone samples, log-odds)",0.652,Neighbourhood of one instance
+LIME package,Local R2 (mean over 20 runs),0.890,"Kernel-weighted, binarized features"
+LIME package,Stability: mean CV of the 3 largest weights,5%,"Same model, repeated runs"
 "SHAP (TreeSHAP, LightGBM)","Local accuracy: max |phi0 + sum(phi) - f(x)| (1,000 rows)",1.9e-07,Exact additivity
 SHAP LightGBM vs XGBoost,Consistency: rank correlation of mean |SHAP|,0.98,"Different models, same task"
-LIME vs SHAP (50 test clients),Mean LIME R2 / mean top-3 agreement,0.447 / 0.653,Notebook 03
+LIME vs SHAP (30 test clients),Mean LIME R2 / mean top-3 agreement,0.455 / 0.778,Notebook 03
