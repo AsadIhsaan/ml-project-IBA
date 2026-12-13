@@ -1,0 +1,240 @@
+{
+  "model_name": "LightGBM",
+  "best_params": {
+    "learning_rate": 0.02,
+    "min_child_samples": 20,
+    "n_estimators": 400,
+    "num_leaves": 16
+  },
+  "threshold": 0.1238736931296787,
+  "threshold_method": "Youden's J (max TPR - FPR) on 5-fold out-of-fold training predictions",
+  "output_scale": "log-odds",
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "emp_var_rate",
+    "cons_price_idx",
+    "cons_conf_idx",
+    "euribor3m",
+    "nr_employed"
+  ],
+  "numeric_features": [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp_var_rate",
+    "cons_price_idx",
+    "cons_conf_idx",
+    "euribor3m",
+    "nr_employed"
+  ],
+  "categorical_features": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "categories": {
+    "job": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single",
+      "unknown"
+    ],
+    "education": [
+      "basic.4y",
+      "basic.6y",
+      "basic.9y",
+      "high.school",
+      "illiterate",
+      "professional.course",
+      "university.degree",
+      "unknown"
+    ],
+    "default": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "housing": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "contact": [
+      "cellular",
+      "telephone"
+    ],
+    "month": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "day_of_week": [
+      "fri",
+      "mon",
+      "thu",
+      "tue",
+      "wed"
+    ],
+    "poutcome": [
+      "failure",
+      "nonexistent",
+      "success"
+    ]
+  },
+  "numeric_ranges": {
+    "age": {
+      "min": 17.0,
+      "max": 98.0,
+      "median": 38.0,
+      "integer": true
+    },
+    "campaign": {
+      "min": 1.0,
+      "max": 56.0,
+      "median": 2.0,
+      "integer": true
+    },
+    "pdays": {
+      "min": 0.0,
+      "max": 999.0,
+      "median": 999.0,
+      "integer": true
+    },
+    "previous": {
+      "min": 0.0,
+      "max": 7.0,
+      "median": 0.0,
+      "integer": true
+    },
+    "emp_var_rate": {
+      "min": -3.4,
+      "max": 1.4,
+      "median": 1.1,
+      "integer": false
+    },
+    "cons_price_idx": {
+      "min": 92.201,
+      "max": 94.767,
+      "median": 93.749,
+      "integer": false
+    },
+    "cons_conf_idx": {
+      "min": -50.8,
+      "max": -26.9,
+      "median": -41.8,
+      "integer": false
+    },
+    "euribor3m": {
+      "min": 0.634,
+      "max": 5.045,
+      "median": 4.857,
+      "integer": false
+    },
+    "nr_employed": {
+      "min": 4963.6,
+      "max": 5228.1,
+      "median": 5191.0,
+      "integer": false
+    }
+  },
+  "defaults": {
+    "job": "admin.",
+    "marital": "married",
+    "education": "university.degree",
+    "default": "no",
+    "housing": "yes",
+    "loan": "no",
+    "contact": "cellular",
+    "month": "may",
+    "day_of_week": "thu",
+    "poutcome": "nonexistent",
+    "age": 38,
+    "campaign": 2,
+    "pdays": 999,
+    "previous": 0,
+    "emp_var_rate": 1.1,
+    "cons_price_idx": 93.749,
+    "cons_conf_idx": -41.8,
+    "euribor3m": 4.857,
+    "nr_employed": 5191.0
+  },
+  "cv_metrics": {
+    "pr_auc": 0.4733716672364996,
+    "pr_auc_std": 0.015098154100763612,
+    "roc_auc": 0.8024023424135557
+  },
+  "test_metrics": {
+    "ROC-AUC": 0.8149727860823284,
+    "PR-AUC": 0.49072870311513556,
+    "threshold": 0.1238736931296787,
+    "Accuracy": 0.8523555123846528,
+    "Precision": 0.403485254691689,
+    "Recall": 0.6487068965517241,
+    "F1": 0.4975206611570248,
+    "F1@0.5": 0.35046728971962615
+  },
+  "train_positive_rate": 0.11265938069216758,
+  "n_train": 32940,
+  "n_test": 8236,
+  "lime_num_samples": 5000,
+  "shap_background_size": 200,
+  "data_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "created_utc": "2026-12-04T08:00:13+00:00",
+  "versions": {
+    "python": "3.13.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "lime": "0.2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  }
+}

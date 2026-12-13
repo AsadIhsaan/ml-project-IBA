@@ -1,0 +1,20 @@
+feature,type,n_unique,description
+age,numeric,78,Age (years)
+job,categorical,12,Job type
+marital,categorical,4,Marital status
+education,categorical,8,Education level
+default,categorical,3,Has credit in default?
+housing,categorical,3,Has housing loan?
+loan,categorical,3,Has personal loan?
+contact,categorical,2,Contact channel
+month,categorical,10,Month of last contact
+day_of_week,categorical,5,Weekday of last contact
+campaign,numeric,42,Contacts during this campaign
+pdays,numeric,27,Days since last contact in previous campaign (999 = never contacted)
+previous,numeric,8,Contacts before this campaign
+poutcome,categorical,3,Outcome of previous campaign
+emp_var_rate,numeric,10,Employment variation rate (quarterly)
+cons_price_idx,numeric,26,Consumer price index (monthly)
+cons_conf_idx,numeric,26,Consumer confidence index (monthly)
+euribor3m,numeric,316,Euribor 3-month rate (daily)
+nr_employed,numeric,11,"Number of employees, thousands (quarterly)"

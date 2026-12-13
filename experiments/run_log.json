@@ -1,0 +1,166 @@
+{
+  "created_utc": "2026-12-04T08:00:13+00:00",
+  "data_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "cv": {
+    "folds": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "primary_metric": "average_precision (PR-AUC)",
+  "searches": {
+    "LogisticRegression": {
+      "type": "grid",
+      "n_configs": 12,
+      "search_space": {
+        "model__C": "[0.001, 0.01, 0.1, 1, 10, 100]",
+        "model__class_weight": "[None, 'balanced']"
+      },
+      "best_params": {
+        "model__C": "10",
+        "model__class_weight": "None"
+      },
+      "best_cv_pr_auc": 0.45059708519441377,
+      "youden_threshold": 0.14049759923711774,
+      "minutes": 2.843911341826121
+    },
+    "RandomForest": {
+      "type": "grid",
+      "n_configs": 24,
+      "search_space": {
+        "model__max_depth": "[8, 12, None]",
+        "model__min_samples_leaf": "[5, 20]",
+        "model__max_features": "['sqrt', 0.3]",
+        "model__class_weight": "[None, 'balanced_subsample']"
+      },
+      "best_params": {
+        "model__class_weight": "None",
+        "model__max_depth": "12",
+        "model__max_features": "0.3",
+        "model__min_samples_leaf": "20"
+      },
+      "best_cv_pr_auc": 0.4693420716980633,
+      "youden_threshold": 0.11756935227110041,
+      "minutes": 44.685219105084734
+    },
+    "XGBoost": {
+      "type": "grid",
+      "n_configs": 24,
+      "search_space": {
+        "model__n_estimators": "[300, 600]",
+        "model__learning_rate": "[0.02, 0.05]",
+        "model__max_depth": "[3, 5, 7]",
+        "model__min_child_weight": "[1, 10]"
+      },
+      "best_params": {
+        "model__learning_rate": "0.02",
+        "model__max_depth": "5",
+        "model__min_child_weight": "1",
+        "model__n_estimators": "300"
+      },
+      "best_cv_pr_auc": 0.4699885049388663,
+      "youden_threshold": 0.11446216702461243,
+      "minutes": 12.003201150894165
+    },
+    "LightGBM": {
+      "type": "grid",
+      "n_configs": 24,
+      "search_space": {
+        "model__n_estimators": "[400, 800]",
+        "model__learning_rate": "[0.02, 0.05]",
+        "model__num_leaves": "[8, 16, 31]",
+        "model__min_child_samples": "[20, 100]"
+      },
+      "best_params": {
+        "model__learning_rate": "0.02",
+        "model__min_child_samples": "20",
+        "model__n_estimators": "400",
+        "model__num_leaves": "16"
+      },
+      "best_cv_pr_auc": 0.4733716672364996,
+      "youden_threshold": 0.1238736931296787,
+      "minutes": 24.953787338733672
+    }
+  },
+  "final_model": "LightGBM",
+  "test_metrics": {
+    "LogisticRegression": {
+      "ROC-AUC": 0.80034,
+      "PR-AUC": 0.45353,
+      "threshold": 0.1405,
+      "Accuracy": 0.85053,
+      "Precision": 0.39701,
+      "Recall": 0.62931,
+      "F1": 0.48687,
+      "F1@0.5": 0.31955
+    },
+    "RandomForest": {
+      "ROC-AUC": 0.81576,
+      "PR-AUC": 0.49635,
+      "threshold": 0.11757,
+      "Accuracy": 0.84908,
+      "Precision": 0.39713,
+      "Recall": 0.65517,
+      "F1": 0.49451,
+      "F1@0.5": 0.36449
+    },
+    "XGBoost": {
+      "ROC-AUC": 0.81466,
+      "PR-AUC": 0.48803,
+      "threshold": 0.11446,
+      "Accuracy": 0.84264,
+      "Precision": 0.38471,
+      "Recall": 0.66164,
+      "F1": 0.48653,
+      "F1@0.5": 0.34558
+    },
+    "LightGBM": {
+      "ROC-AUC": 0.81497,
+      "PR-AUC": 0.49073,
+      "threshold": 0.12387,
+      "Accuracy": 0.85236,
+      "Precision": 0.40349,
+      "Recall": 0.64871,
+      "F1": 0.49752,
+      "F1@0.5": 0.35047
+    },
+    "No-skill (predict prevalence)": {
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.11268,
+      "threshold": null,
+      "Accuracy": 0.88732,
+      "Precision": null,
+      "Recall": null,
+      "F1": null,
+      "F1@0.5": null
+    }
+  },
+  "bootstrap_gain_vs_logreg": {
+    "PR-AUC": {
+      "mean_gain": 0.03705,
+      "ci_2.5%": 0.0243,
+      "ci_97.5%": 0.05033,
+      "P(gain<=0)": 0.0
+    },
+    "ROC-AUC": {
+      "mean_gain": 0.01454,
+      "ci_2.5%": 0.00781,
+      "ci_97.5%": 0.0212,
+      "P(gain<=0)": 0.0
+    }
+  },
+  "versions": {
+    "python": "3.13.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "lime": "0.2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  }
+}
