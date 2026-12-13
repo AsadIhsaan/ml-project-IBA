@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    image: ml-project-iba:latest
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

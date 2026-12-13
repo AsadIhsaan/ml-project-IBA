@@ -32,6 +32,9 @@ The CSV is included in [`data/raw/`](data/raw/) (5.8 MB). To download it again:
 ```
 app.py                         Streamlit app (loads artifacts only, never retrains)
 .streamlit/config.toml         dark app theme (colours, font)
+Dockerfile                     runtime image for the Streamlit app
+docker-compose.yml             one-command local container setup
+.dockerignore                  keeps the Docker build context small
 src/
   config.py                    paths, feature lists, constants
   data.py                      loading, deterministic cleaning, stratified split
@@ -44,10 +47,10 @@ notebooks/
   00_data_cleaning.ipynb       load raw data, stateless cleaning, export data/processed/bank_clean.csv (+ manifest)
   01_eda.ipynb                 exploratory data analysis
   02_modeling.ipynb            baseline + 3 black-box models, tuning, test evaluation, artifact export
-  03_explanation_evaluation.ipynb   50-observation evaluation, case analysis, LIME seed stability (original LIME setup)
+  03_explanation_evaluation.ipynb   30-observation evaluation, case analysis, LIME seed stability (original LIME setup)
   04_explainability_toolkit.ipynb   course notebook 04 applied to our model: global surrogate, permutation importance,
                                     LIME by hand + zone radius, 20-run stability, SHAP scale/consistency, counterfactual, scorecard
-  05_lime_fidelity_improvement.ipynb  why LIME's R² was low, the period-together fix, before/after on the same 50 clients
+  05_lime_fidelity_improvement.ipynb  why LIME's R² was low, the period-together fix, before/after on the same 30 clients
 artifacts/                     saved model + explainers used by the app (see below)
 experiments/                   experiment records (all CV results, test metrics, explanation evaluation)
 scripts/fairness_audit.py      group-outcome audit by age group and marital status (loads artifacts, no retraining)
@@ -95,7 +98,26 @@ python -m pytest -q
 streamlit run app.py
 ```
 
-All randomness is seeded: split and CV use `random_state=42`, the 50 evaluation clients use seed 2026, and LIME uses seed 42 by default, adjustable in the app sidebar.
+## Run with Docker
+
+Requires Docker Desktop or Docker Engine with Compose.
+
+```bash
+docker compose up --build
+```
+
+Open <http://localhost:8501>. The first build installs the pinned dependencies and can take a few minutes.
+
+With plain Docker:
+
+```bash
+docker build -t ml-project-iba .
+docker run --rm -p 8501:8501 ml-project-iba
+```
+
+The image contains the app code, `src/`, `artifacts/` and `.streamlit/`. It loads the saved model and explainers and never retrains. The notebooks, reports, experiments and raw data are excluded from the image. Stop Compose with `docker compose down`.
+
+All randomness is seeded: split and CV use `random_state=42`, the 30 evaluation clients use seed 2026, and LIME uses seed 42 by default, adjustable in the app sidebar.
 
 ## Method summary
 
@@ -103,7 +125,7 @@ All randomness is seeded: split and CV use `random_state=42`, the 50 evaluation 
 - **Model selection:** `GridSearchCV` for all four models: logistic regression (12 configurations), Random Forest (24), XGBoost (24) and LightGBM (24). Primary metric: PR-AUC; ROC-AUC is also recorded.
 - **Explanations:** LIME and SHAP both explain the **log-odds of subscribe = yes**, f(x) = log(P / (1 − P)), on the **19 original features**. SHAP uses `TreeExplainer(model_output="raw")`; LIME runs in regression mode on the same log-odds. SHAP values of one-hot and derived columns are summed back to their source feature. The app converts the final log-odds back to a probability for the user.
 - LIME reports its weighted R² (judged with the bands > 0.9 excellent, 0.7–0.9 good, 0.5–0.7 moderate, < 0.5 poor), the surrogate's prediction and the model's prediction.
-- **LIME perturbs the economic period together.** Month, contact channel and the five economic indicators are changed as one block, always to a combination that occurs in the training data (`PeriodLimeExplainer` in `src/explain.py`; course notes Ch19 §2.15 "unrealistic samples", course notebook C.1). With independent perturbation, none of LIME's samples used a real economic period. On the same 50 test clients × 5 seeds (notebook 05), mean LIME R² rose from 0.45 to **0.77**, explanations with R² ≥ 0.7 from 0% to **77%**, and the gap between surrogate and model at the client fell from 0.85 to 0.59 log-odds. Agreement with SHAP on the main factors is unchanged (0.63 → 0.61), sign agreement is lower (0.87 → 0.77), and LIME can no longer tell the seven period features apart, so they are read and compared as one factor.
+- **LIME perturbs the economic period together.** Month, contact channel and the five economic indicators are changed as one block, always to a combination that occurs in the training data (`PeriodLimeExplainer` in `src/explain.py`; course notes Ch19 §2.15 "unrealistic samples", course notebook C.1). With independent perturbation, none of LIME's samples used a real economic period. On the same 30 test clients × 5 seeds (notebook 05), mean LIME R² rose from 0.46 to **0.78**, explanations with R² ≥ 0.7 from 0% to **80%**, and the gap between surrogate and model at the client fell from 1.07 to 0.51 log-odds. Agreement with SHAP on the main factors is similar (0.66 → 0.61), sign agreement is lower (0.90 → 0.83), and LIME can no longer tell the seven period features apart, so they are read and compared as one factor.
 - SHAP reports the baseline E[f(X)], the reconstruction base + Σφ, and reconstruction − f(x)|, all in log-odds.
 - Agreement is |top-3 LIME ∩ top-3 SHAP| / 3, plus sign agreement on the shared features, with the seven period features counted as one factor (`economic_period`). The agreement on the 19 separate features is also shown.
 - LIME stability: the same client is explained with 5 seeds; the spread (SD, SD/|mean|), sign flips and rank changes of each weight are reported.
